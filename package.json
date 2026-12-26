@@ -1,0 +1,1 @@
+{ "name": "fixmyshot", "private": true, "type": "module", "license": "MIT", "scripts": { "start": "npx serve .", "test": "node --test test/*.test.js" } }

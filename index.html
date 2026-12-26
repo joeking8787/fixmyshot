@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-boot="deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fix My Shot</title>
+<meta name="description" content="A 3D basketball jump shot rebuilt for your height, body shape, jump and arc, from mid-range, the FIBA line or the NBA line.">
+<meta name="theme-color" content="#0D0E0D">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="lib/vendor/three.module.min.js">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="lib/stage.js">
+<link rel="modulepreload" href="lib/figure.js">
+<link rel="modulepreload" href="lib/specplayer.js">
+<link rel="modulepreload" href="basketball/shot.js">
+</head>
+<body>
+<div class="wrap">
+  <div class="appbar"><a class="brand" href="./">Fix My Shot</a></div>
+  <header class="top">
+    <button class="back" id="backBtn" type="button" aria-label="Back to the shot" title="Back to the shot" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <nav class="crumbs" hidden></nav>
+  </header>
+  <main>
+    <p class="bootnote" role="status">Loading the 3D court…</p>
+    <p class="bootfail" role="alert">The 3D court did not load. Check your connection, then reload the page.</p>
+    <section data-screen="sim">
+      <div class="imm">
+        <div class="leftcol">
+          <div class="stageslot" data-slot="sim"><div id="stageHost"></div><div class="camrow" id="simCams"></div></div>
+          <div id="barSlot"></div>
+        </div>
+        <div class="panel" id="simPanel"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><span>Based on <a href="https://github.com/dicksontsai/sportifacts-3d" target="_blank" rel="noopener">Sportifacts 3D</a> by Dickson Tsai (MIT License)</span>
+    <details class="credits"><summary>Credits and licenses</summary>
+      <p>The 3D view is drawn with three.js (MIT). Photo measuring uses MediaPipe Pose Landmarker (Apache 2.0, Google LLC). The typefaces are Inter and Anton (SIL Open Font License 1.1).</p>
+      <button class="btn" id="creditsMore" type="button">Show the full notices and license texts</button>
+      <pre id="creditsText" tabindex="0" aria-label="Third-party notices and license texts" hidden></pre>
+    </details></footer>
+</div>
+<script src="ui.js"></script>
+<script type="module" src="app.js" onerror="document.documentElement.dataset.boot='fail'"></script>
+</body>
+</html>
